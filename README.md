@@ -1,16 +1,22 @@
-# cpina/github-action-push-to-another-repository
+# github-action-push-to-another-repository
 
-Useful to push files to another repository to be used, for example, via github pages
+> [!WARNING]
+> TL;DR: this repository is not maintained for any new development. I plan to
+> fix issues if they arise due to changes on GitHub, to minimise disruption of
+> existing usage.
+>
+> My circumstances changed since I started the GitHub Action in 2020. I am not
+> able to add functionality to it or fix issues.
+>
+> The action is 175 lines of shell script. Feel free to fork it and modify it
+> for your own use case.
+>
+> If you create a fork that might replace this one, I will add a note in the
+> documentation and the README.md. Please, open an issue and I will do it.
 
-Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at [https://github.com/cpina/github-action-push-to-another-repository](https://github.com/cpina/github-action-push-to-another-repository).
+See the extensive documentation in https://cpina.github.io/push-to-another-repository-docs/ (includes examples, FAQ, troubleshooting, etc.).
 
-## Versions
-
-| Version | Tag | Upstream commit |
-|---------|-----|-----------------|
-| v1.6 | [`v1.6`](https://github.com/chainguard-actions/cpina-github-action-push-to-another-repository/tree/v1.6) | [`0a14457`](https://github.com/cpina/github-action-push-to-another-repository/commit/0a14457bb28b04dfa1652e0ffdfda866d2845c73) |
-| v1.7.1 | [`v1.7.1`](https://github.com/chainguard-actions/cpina-github-action-push-to-another-repository/tree/v1.7.1) | [`b2e2c48`](https://github.com/cpina/github-action-push-to-another-repository/commit/b2e2c48ca5e3705f348a05372f4d77356d13bd50) |
-| v1.7.2 | [`v1.7.2`](https://github.com/chainguard-actions/cpina-github-action-push-to-another-repository/tree/v1.7.2) | [`07c4d7b`](https://github.com/cpina/github-action-push-to-another-repository/commit/07c4d7b3def0a8ebe788a8f2c843a4e1de4f6900) |
+GitHub repository of the documentation: https://github.com/cpina/push-to-another-repository-docs
 
 ## Privacy
 
