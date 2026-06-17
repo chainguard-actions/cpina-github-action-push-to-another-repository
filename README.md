@@ -1,1 +1,16 @@
-# cpina-github-action-push-to-another-repository
+# cpina/github-action-push-to-another-repository
+
+Useful to push files to another repository to be used, for example, via github pages
+
+Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at [https://github.com/cpina/github-action-push-to-another-repository](https://github.com/cpina/github-action-push-to-another-repository).
+
+## Versions
+
+| Version | Tag | Upstream commit |
+|---------|-----|-----------------|
+| v1.6 | [`v1.6`](https://github.com/chainguard-actions/cpina-github-action-push-to-another-repository/tree/v1.6) | [`0a14457`](https://github.com/cpina/github-action-push-to-another-repository/commit/0a14457bb28b04dfa1652e0ffdfda866d2845c73) |
+| v1.7.1 | [`v1.7.1`](https://github.com/chainguard-actions/cpina-github-action-push-to-another-repository/tree/v1.7.1) | [`b2e2c48`](https://github.com/cpina/github-action-push-to-another-repository/commit/b2e2c48ca5e3705f348a05372f4d77356d13bd50) |
+
+## Privacy
+
+This Action contacts Chainguard's licensing server to verify authorization. Connection metadata (IP address, GitHub repository identifier, timestamp, and any metadata encoded in the auth token) is transmitted to Chainguard, Inc. even if authorization is denied in accordance with our [Privacy Notice](https://www.chainguard.dev/legal/privacy-notice)
