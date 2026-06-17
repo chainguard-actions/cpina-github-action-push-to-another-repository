@@ -11,6 +11,7 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 | v1.6 | [`v1.6`](https://github.com/chainguard-actions/cpina-github-action-push-to-another-repository/tree/v1.6) | [`0a14457`](https://github.com/cpina/github-action-push-to-another-repository/commit/0a14457bb28b04dfa1652e0ffdfda866d2845c73) |
 | v1.7.1 | [`v1.7.1`](https://github.com/chainguard-actions/cpina-github-action-push-to-another-repository/tree/v1.7.1) | [`b2e2c48`](https://github.com/cpina/github-action-push-to-another-repository/commit/b2e2c48ca5e3705f348a05372f4d77356d13bd50) |
 | v1.7.2 | [`v1.7.2`](https://github.com/chainguard-actions/cpina-github-action-push-to-another-repository/tree/v1.7.2) | [`07c4d7b`](https://github.com/cpina/github-action-push-to-another-repository/commit/07c4d7b3def0a8ebe788a8f2c843a4e1de4f6900) |
+| v1.7.3 | [`v1.7.3`](https://github.com/chainguard-actions/cpina-github-action-push-to-another-repository/tree/v1.7.3) | [`55306fa`](https://github.com/cpina/github-action-push-to-another-repository/commit/55306faa4ed53b815ae49e564af8cfb359d32ae2) |
 
 ## Privacy
 
