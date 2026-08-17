@@ -1,4 +1,4 @@
-name: Test missing authentication error
+name: Test missing auth credentials
 on:
   workflow_dispatch:
 jobs:
@@ -7,10 +7,8 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
-      - name: Create source directory with test content
-        run: |
-          mkdir -p /tmp/test-source
-          echo "hello world" > /tmp/test-source/hello.txt
+      - name: Create source directory
+        run: mkdir -p /tmp/test-source && echo "hello" > /tmp/test-source/file.txt
 
       - name: Run action (expect failure due to missing auth)
         id: action
@@ -21,15 +19,15 @@ jobs:
           destination-github-username: some-user
           destination-repository-name: some-repo
           user-email: test@example.com
-        # No API_TOKEN_GITHUB or SSH_DEPLOY_KEY set — action should fail
+        # Neither SSH_DEPLOY_KEY nor API_TOKEN_GITHUB is set
 
-      - name: Assert action failed due to missing auth
+      - name: Assert action failed with missing auth error
         env:
           OUTCOME: ${{ steps.action.outcome }}
         run: |
           echo "outcome: $OUTCOME"
           if [ "$OUTCOME" != "failure" ]; then
-            echo "FAIL: expected action to fail when no auth credentials are provided, but got outcome=$OUTCOME"
+            echo "FAIL: expected action to fail when no auth credentials are provided, but outcome was: $OUTCOME"
             exit 1
           fi
           echo "PASS: action correctly failed when no auth credentials were provided"
