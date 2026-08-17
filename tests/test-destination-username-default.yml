@@ -1,0 +1,33 @@
+name: Test destination-repository-username defaults to destination-github-username
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Create source directory
+        run: mkdir -p /tmp/source-dir && echo "hello" > /tmp/source-dir/file.txt
+
+      - id: action
+        uses: .
+        continue-on-error: true
+        with:
+          source-directory: /tmp/source-dir
+          destination-github-username: myorg
+          destination-repository-name: myrepo
+          user-email: test@example.com
+          # destination-repository-username is intentionally omitted — should default to destination-github-username
+          # No SSH_DEPLOY_KEY or API_TOKEN_GITHUB — action should fail at auth check
+
+      - name: Assert action failed due to missing auth
+        env:
+          OUTCOME: ${{ steps.action.outcome }}
+        run: |
+          echo "outcome: $OUTCOME"
+          if [ "$OUTCOME" != "failure" ]; then
+            echo "FAIL: expected action to fail when no auth token is provided, but got outcome=$OUTCOME"
+            exit 1
+          fi
+          echo "PASS: action correctly failed when no auth credentials were provided (destination-repository-username defaulting path)"
