@@ -9,20 +9,24 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
-      - name: Create source-before and source directories
+      - name: Create before and source directories
         run: |
-          mkdir -p /tmp/source-before-dir && echo "old content" > /tmp/source-before-dir/file.txt
-          mkdir -p /tmp/source-dir && echo "new content" > /tmp/source-dir/file.txt
+          mkdir -p /tmp/before-dir
+          echo "old content" > /tmp/before-dir/file.txt
+
+          mkdir -p /tmp/source-dir
+          echo "new content" > /tmp/source-dir/file.txt
 
       - id: action
         uses: .
         continue-on-error: true
         with:
-          source-before-directory: /tmp/source-before-dir
+          source-before-directory: /tmp/before-dir
           source-directory: /tmp/source-dir
           destination-github-username: fake-user
           destination-repository-name: fake-repo
           user-email: test@example.com
+          user-name: Test User
           target-branch: main
           commit-message: Test commit with before directory
         # API_TOKEN_GITHUB is set via job env — action should pass credential check
@@ -37,4 +41,4 @@ jobs:
             echo "FAIL: expected action to fail (clone should fail with fake token), got outcome=$OUTCOME"
             exit 1
           fi
-          echo "PASS: action accepted source-before-directory input and failed at clone as expected"
+          echo "PASS: action correctly accepted source-before-directory input and failed at clone stage as expected"

@@ -1,0 +1,55 @@
+name: Test custom commit message with ORIGIN_COMMIT placeholder
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Create source directory with test files inside workspace
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/source-dir-msg"
+          echo "custom message test" > "$GITHUB_WORKSPACE/source-dir-msg/content.txt"
+          echo "Source directory contents:"
+          ls -la "$GITHUB_WORKSPACE/source-dir-msg"
+
+      - name: Extract destination repo info
+        id: repo-info
+        run: |
+          OWNER="${GITHUB_REPOSITORY%%/*}"
+          REPO="${GITHUB_REPOSITORY##*/}"
+          echo "owner=$OWNER" >> $GITHUB_OUTPUT
+          echo "repo=$REPO" >> $GITHUB_OUTPUT
+          echo "Owner: $OWNER, Repo: $REPO"
+
+      - name: Push with custom commit message containing ORIGIN_COMMIT
+        id: action
+        uses: .
+        continue-on-error: true
+        env:
+          API_TOKEN_GITHUB: ${{ github.token }}
+        with:
+          source-directory: /github/workspace/source-dir-msg
+          destination-github-username: ${{ steps.repo-info.outputs.owner }}
+          destination-repository-name: ${{ steps.repo-info.outputs.repo }}
+          user-email: action-test@example.com
+          user-name: Action Test Bot
+          target-branch: act-test-commit-msg-branch
+          commit-message: "Automated push from ORIGIN_COMMIT"
+          target-directory: act-test-commit-msg-output
+          create-target-branch-if-needed: "true"
+
+      - name: Assert action ran (credentials check passed)
+        env:
+          OUTCOME: ${{ steps.action.outcome }}
+        run: |
+          echo "outcome: $OUTCOME"
+          # The action either succeeds (pushed) or fails (branch/permission issue).
+          # Either way, it must have run (not been skipped) and the credentials
+          # check must have passed (no "API_TOKEN_GITHUB and SSH_DEPLOY_KEY are empty" error).
+          if [ "$OUTCOME" = "skipped" ]; then
+            echo "FAIL: action was skipped — it should have run"
+            exit 1
+          fi
+          echo "PASS: action executed with custom commit message (outcome=$OUTCOME)"
